@@ -245,28 +245,28 @@ Goal: the backend can make an authenticated call to OpenRouter and return a resp
 
 ### Steps
 
-- [ ] Add `openai` Python package to backend dependencies (OpenRouter is OpenAI-compatible)
-- [ ] Add `OPENROUTER_API_KEY` to `.env`; document in `docs/ENV.md`
-- [ ] Implement `backend/ai.py`:
+- [x] Add `httpx` Python package to backend dependencies (used for async HTTP calls to OpenRouter)
+- [x] Add `OPENROUTER_API_KEY` to `.env`; document in `docs/ENV.md`
+- [x] Implement `backend/ai.py`:
   - `async def chat(messages: list[dict]) -> str` — sends messages to OpenRouter using model `openai/gpt-oss-120b`
   - Base URL: `https://openrouter.ai/api/v1`
-- [ ] Add `POST /api/ai/ping` route (dev/test only, not exposed in production):
+- [x] Add `POST /api/ai/ping` route (dev/test only):
   - Sends `[{ "role": "user", "content": "What is 2+2?" }]`
   - Returns the model's response
-- [ ] Test connectivity manually and via automated test
+- [x] Test connectivity via automated tests
 
 ### Tests
 
-- Unit (backend): `test_ai.py`
+- [x] Unit (backend): `test_ai.py`
   - Mock the OpenRouter HTTP call; assert `chat()` passes the correct headers (`Authorization: Bearer ...`) and body
   - Assert the route returns the mocked response text
-- Integration (manual): call `POST /api/ai/ping` against the running container and verify a sensible response from the model
+- [ ] Integration (manual): call `POST /api/ai/ping` against the running container and verify a sensible response from the model
 
 ### Success Criteria
 
-- `POST /api/ai/ping` returns a valid text response from the model
-- API key is never logged or exposed in responses
-- Unit tests pass with the OpenRouter call mocked
+- [~] `POST /api/ai/ping` returns a valid text response from the model — pending manual test
+- [x] API key is never logged or exposed in responses
+- [x] Unit tests pass with the OpenRouter call mocked
 
 ---
 

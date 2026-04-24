@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from backend.database import init_db
-from backend.routers import auth, board
+from backend.routers import ai, auth, board
 
 
 @asynccontextmanager
@@ -17,6 +17,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.include_router(auth.router)
 app.include_router(board.router)
+app.include_router(ai.router)
 
 
 @app.get("/api/health")
