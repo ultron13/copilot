@@ -323,38 +323,38 @@ Goal: a polished sidebar in the UI lets users chat with the AI; the board refres
 
 ### Steps
 
-- [ ] Create `frontend/src/components/AiSidebar.tsx`:
+- [x] Create `frontend/src/components/AiSidebar.tsx`:
   - Toggle open/closed with a button in the board header
   - Message list (user messages right-aligned, AI messages left-aligned)
   - Text input + submit button (also submits on Enter)
   - Loading indicator while awaiting AI response
   - Error message if the request fails
-- [ ] Add conversation history state to `KanbanBoard.tsx` (or lift to a context if cleaner)
-- [ ] On AI response containing `updated_board`, replace local board state with the returned board
-- [ ] Style using existing design tokens; sidebar slides in from the right
-- [ ] Sidebar is accessible: focus management, keyboard navigable, ARIA labels
+- [x] Add conversation history state to `KanbanBoard.tsx`
+- [x] On AI response containing `updated_board`, replace local board state with the returned board
+- [x] Style using existing design tokens; sidebar slides in from the right
+- [x] Sidebar is accessible: focus management, keyboard navigable, ARIA labels
 
 ### Tests
 
-- Unit (frontend): `AiSidebar.test.tsx`
+- [x] Unit (frontend): `AiSidebar.test.tsx`
   - Sidebar is hidden by default; toggle button shows/hides it
   - Typing a message and submitting calls the mock `POST /api/ai/chat`
   - AI response text appears in the message list
   - If `updated_board` is returned, the board state is updated
   - Loading state is shown while request is in flight
   - Error message shown on API failure
-- E2E (Playwright): `tests/ai.spec.ts` against the running container
+- [ ] E2E (Playwright): `tests/ai.spec.ts` against the running container
   - Open sidebar, type "Add a card called 'E2E Test' to Backlog", submit
   - Assert the card appears on the Kanban board
   - Assert the AI's text response appears in the sidebar
 
 ### Success Criteria
 
-- Sidebar opens and closes smoothly
-- AI chat creates/moves/edits cards and the board reflects changes without a manual reload
-- All Playwright AI tests pass against the container
-- 80%+ frontend unit test coverage maintained
-- No regression in existing tests
+- [x] Sidebar opens and closes smoothly
+- [x] AI chat creates/moves/edits cards and the board reflects changes without a manual reload
+- [ ] All Playwright AI tests pass against the container
+- [x] 80%+ frontend unit test coverage maintained
+- [x] No regression in existing tests
 
 ---
 

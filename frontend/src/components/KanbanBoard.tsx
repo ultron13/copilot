@@ -12,6 +12,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { KanbanColumn } from "@/components/KanbanColumn";
+import { AiSidebar, type Message } from "@/components/AiSidebar";
 import { KanbanCardPreview } from "@/components/KanbanCardPreview";
 import { api, type BoardData } from "@/lib/api";
 import { moveCard } from "@/lib/kanban";
@@ -41,6 +42,8 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -194,6 +197,23 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
 
   const activeCard = activeCardId ? cardsById[activeCardId] : null;
 
+  const handleAiSend = async (text: string) => {
+    const userMsg: Message = { role: "user", content: text };
+    setMessages((prev) => [...prev, userMsg]);
+
+    const history = messages.map((m) => ({
+      role: m.role,
+      content: m.content,
+    }));
+
+    const res = await api.chat({ message: text, history });
+    setMessages((prev) => [...prev, { role: "assistant", content: res.message }]);
+
+    if (res.updated_board) {
+      setBoard(convertApiBoard(res.updated_board));
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -254,12 +274,24 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
               </div>
               <div className="flex flex-col items-end gap-2 pt-1">
                 <p className="text-xs text-[var(--gray-text)]">{username}</p>
-                <button
-                  onClick={onLogout}
-                  className="rounded-xl border border-[var(--stroke)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--navy-dark)] transition hover:bg-[var(--surface)]"
-                >
-                  Sign out
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setSidebarOpen(true)}
+                    className="flex items-center gap-2 rounded-xl border border-[var(--stroke)] bg-[var(--secondary-purple)] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition hover:brightness-110"
+                    aria-label="Open AI Assistant"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    AI
+                  </button>
+                  <button
+                    onClick={onLogout}
+                    className="rounded-xl border border-[var(--stroke)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--navy-dark)] transition hover:bg-[var(--surface)]"
+                  >
+                    Sign out
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -308,6 +340,13 @@ export const KanbanBoard = ({ username, onLogout }: KanbanBoardProps) => {
           </DragOverlay>
         </DndContext>
       </main>
+
+      <AiSidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        messages={messages}
+        onSend={handleAiSend}
+      />
     </div>
   );
 };

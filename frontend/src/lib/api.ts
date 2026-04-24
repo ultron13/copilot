@@ -41,6 +41,12 @@ async function fetchApi<T>(path: string, options?: RequestInit): Promise<T> {
 export const api = {
   getBoard: () => fetchApi<BoardData>("/api/board"),
 
+  chat: (body: { message: string; history: Array<{ role: string; content: string }> }) =>
+    fetchApi<{ message: string; updated_board: BoardData | null }>("/api/ai/chat", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
   renameColumn: (columnId: number, title: string) =>
     fetchApi<ColumnData>(`/api/board/columns/${columnId}`, {
       method: "PATCH",
