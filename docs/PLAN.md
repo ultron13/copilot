@@ -206,25 +206,25 @@ Goal: the frontend uses the live API; the board is persistent across reloads and
 
 ### Steps
 
-- [ ] Create `frontend/src/lib/api.ts` — typed fetch wrappers for every backend route (board read, column rename, card CRUD, card move)
-- [ ] Replace hardcoded initial board data in `KanbanBoard.tsx` with a `useEffect` call to `GET /api/board`
-- [ ] Wire column rename to `PATCH /api/board/columns/{id}`
-- [ ] Wire card creation to `POST /api/board/cards`
-- [ ] Wire card edit / delete to the respective PATCH / DELETE endpoints
-- [ ] Wire drag-and-drop drop event to `PATCH /api/board/cards/{id}/move`
-- [ ] Add loading state (spinner or skeleton) while board data is fetched
-- [ ] Add error state (visible message) if API calls fail
-- [ ] Optimistic updates: apply state change locally, roll back on API error
+- [x] Create `frontend/src/lib/api.ts` — typed fetch wrappers for every backend route (board read, column rename, card CRUD, card move)
+- [x] Replace hardcoded initial board data in `KanbanBoard.tsx` with a `useEffect` call to `GET /api/board`
+- [x] Wire column rename to `PATCH /api/board/columns/{id}`
+- [x] Wire card creation to `POST /api/board/cards`
+- [x] Wire card edit / delete to the respective PATCH / DELETE endpoints
+- [x] Wire drag-and-drop drop event to `PATCH /api/board/cards/{id}/move`
+- [x] Add loading state (spinner or skeleton) while board data is fetched
+- [x] Add error state (visible message) if API calls fail
+- [x] Optimistic updates: apply state change locally, roll back on API error
 
 ### Tests
 
-- Unit (frontend): mock `api.ts` with `vi.mock`; test `KanbanBoard` with mocked responses
+- [x] Unit (frontend): mock `api.ts` with `vi.mock`; test `KanbanBoard` with mocked responses
   - Board renders data returned by mock `GET /api/board`
   - Renaming a column calls the mock PATCH and updates the display
   - Adding a card calls mock POST and card appears
   - Deleting a card calls mock DELETE and card disappears
   - Moving a card calls mock move endpoint
-- E2E (Playwright): `tests/integration.spec.ts` against the running Docker container
+- [ ] E2E (Playwright): `tests/integration.spec.ts` against the running Docker container
   - Sign in, add a card, reload — card persists
   - Move a card, reload — position persists
   - Rename a column, reload — name persists
@@ -232,10 +232,10 @@ Goal: the frontend uses the live API; the board is persistent across reloads and
 
 ### Success Criteria
 
-- Board state is fully persistent (survives reload and re-login)
-- All Playwright integration tests pass against the container
-- No regression in existing unit tests
-- Loading and error states are visible and tested
+- [~] Board state is fully persistent (survives reload and re-login) — pending E2E tests
+- [ ] All Playwright integration tests pass against the container
+- [x] No regression in existing unit tests
+- [x] Loading and error states are visible and tested
 
 ---
 
