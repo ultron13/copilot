@@ -276,7 +276,7 @@ Goal: the AI receives the full board state and user message; it can respond with
 
 ### Steps
 
-- [ ] Define Pydantic models for structured AI output in `backend/ai.py`:
+- [x] Define Pydantic models for structured AI output in `backend/ai.py`:
   ```
   class CardCreate(BaseModel): column_id, title, details
   class CardUpdate(BaseModel): card_id, title?, details?
@@ -288,32 +288,32 @@ Goal: the AI receives the full board state and user message; it can respond with
       message: str
       actions: list[CardCreate | CardUpdate | CardMove | CardDelete | ColumnRename]
   ```
-- [ ] Implement `POST /api/ai/chat` route:
+- [x] Implement `POST /api/ai/chat` route:
   - Accepts `{ message: str, history: list[{ role, content }] }`
   - Fetches current board state for the authenticated user
   - Builds system prompt: role description + serialised board JSON
   - Calls model with structured output (JSON mode / tool use)
   - Parses `AiResponse`; applies each action to the database via the existing CRUD layer
   - Returns `{ message, updated_board }`
-- [ ] Conversation history is passed in from the frontend (stateless backend)
+- [x] Conversation history is passed in from the frontend (stateless backend)
 
 ### Tests
 
-- Unit (backend): `test_ai_chat.py`
+- [x] Unit (backend): `test_ai_chat.py`
   - Mock the OpenRouter call to return a known `AiResponse` JSON
   - Assert the route applies actions to the DB and returns `updated_board`
   - Test each action type: create, update, move, delete, rename
   - Test that malformed AI output (missing fields, wrong types) is handled gracefully (returns 200 with no actions applied, logs warning)
   - Assert conversation history is forwarded correctly
-- Integration (manual): ask the AI "Add a card called 'Test AI' to Backlog" and verify it appears on the board
+- [ ] Integration (manual): ask the AI "Add a card called 'Test AI' to Backlog" and verify it appears on the board
 
 ### Success Criteria
 
-- AI can create, edit, move, and delete cards via chat
-- AI can rename columns
-- Board state is updated atomically (all actions succeed or none)
-- Invalid/malformed AI output does not crash the server
-- Unit tests pass with the AI call mocked
+- [x] AI can create, edit, move, and delete cards via chat
+- [x] AI can rename columns
+- [x] Board state is updated atomically (all actions succeed or none)
+- [x] Invalid/malformed AI output does not crash the server
+- [x] Unit tests pass with the AI call mocked
 
 ---
 
